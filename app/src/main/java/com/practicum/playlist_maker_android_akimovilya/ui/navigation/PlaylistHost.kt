@@ -1,4 +1,4 @@
-package com.practicum.playlist_maker_android_akimovilya
+package com.practicum.playlist_maker_android_akimovilya.ui.navigation
 
 import android.widget.Toast
 import androidx.compose.runtime.Composable
@@ -7,6 +7,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.practicum.playlist_maker_android_akimovilya.R
+import com.practicum.playlist_maker_android_akimovilya.ui.main.MainScreen
+import com.practicum.playlist_maker_android_akimovilya.ui.search.SearchScreen
+import com.practicum.playlist_maker_android_akimovilya.ui.setting.SettingsScreen
 import java.util.Locale
 
 enum class PlaylistScreen(val route: String) {

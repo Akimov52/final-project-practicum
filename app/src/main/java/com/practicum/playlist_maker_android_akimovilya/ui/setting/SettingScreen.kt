@@ -1,4 +1,4 @@
-package com.practicum.playlist_maker_android_akimovilya
+package com.practicum.playlist_maker_android_akimovilya.ui.setting
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -10,7 +10,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.Divider
 import androidx.compose.material.Icon
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Switch
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
@@ -32,6 +31,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.practicum.playlist_maker_android_akimovilya.R
+import com.practicum.playlist_maker_android_akimovilya.ui.components.ScreenHeader
+import com.practicum.playlist_maker_android_akimovilya.ui.theme.PlaylistArrow
+import com.practicum.playlist_maker_android_akimovilya.ui.theme.PlaylistText
 
 @Composable
 fun SettingsScreen(onBackClick: () -> Unit) {
@@ -41,13 +44,10 @@ fun SettingsScreen(onBackClick: () -> Unit) {
 
     val shareMessage = stringResource(R.string.share_message)
     val shareChooserTitle = stringResource(R.string.share_chooser_title)
-
     val developerEmail = stringResource(R.string.developer_email)
     val emailSubject = stringResource(R.string.developer_email_subject)
     val emailBody = stringResource(R.string.developer_email_body)
-
     val offerUrl = stringResource(R.string.practicum_offer_url)
-
     val emailErrorMessage = stringResource(R.string.email_client_not_found)
     val browserErrorMessage = stringResource(R.string.browser_not_found)
 
@@ -93,7 +93,6 @@ fun SettingsScreen(onBackClick: () -> Unit) {
                     type = "text/plain"
                     putExtra(Intent.EXTRA_TEXT, shareMessage)
                 }
-
                 context.startActivity(
                     Intent.createChooser(sendIntent, shareChooserTitle)
                 )
