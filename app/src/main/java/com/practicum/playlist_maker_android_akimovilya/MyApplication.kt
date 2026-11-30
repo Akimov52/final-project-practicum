@@ -9,7 +9,7 @@ import com.practicum.playlist_maker_android_akimovilya.domain.impl.TrackSearchIn
 
 class MyApplication : Application() {
 
-    private fun getTracksRepository(): TracksRepository {
+    fun getTracksRepository(): TracksRepository {
         return TracksRepositoryImpl(RetrofitNetworkClient())
     }
 

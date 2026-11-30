@@ -7,7 +7,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.practicum.playlist_maker_android_akimovilya.MyApplication
-import com.practicum.playlist_maker_android_akimovilya.domain.api.TrackSearchInteractor
+import com.practicum.playlist_maker_android_akimovilya.domain.api.TracksRepository
 import com.practicum.playlist_maker_android_akimovilya.domain.model.Track
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,17 +15,27 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class TrackViewModel(
-    private val tracksInteractor: TrackSearchInteractor
+    private val repository: TracksRepository
 ) : ViewModel() {
 
-    private val _loadingStateFlow = MutableStateFlow(true)
+    sealed class TrackScreenState {
+        object Initial : TrackScreenState()
+        object Loading : TrackScreenState()
+        data class Content(val track: Track) : TrackScreenState()
+    }
 
-    fun getLoadingStateFlow(): StateFlow<Boolean> = _loadingStateFlow.asStateFlow()
+    private val _screenState = MutableStateFlow<TrackScreenState>(
+        TrackScreenState.Initial
+    )
+    val screenState: StateFlow<TrackScreenState> = _screenState.asStateFlow()
 
-    init {
+    fun loadTrack(trackId: Long) {
         viewModelScope.launch {
-            val data: List<Track> = tracksInteractor.loadSomeData()
-            _loadingStateFlow.value = false
+            _screenState.value = TrackScreenState.Loading
+
+            val track = repository.loadTrackDetail(trackId)
+
+            _screenState.value = TrackScreenState.Content(track)
         }
     }
 
@@ -33,9 +43,9 @@ class TrackViewModel(
         fun getViewModelFactory(): ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val application = checkNotNull(this[APPLICATION_KEY]) as MyApplication
-                val interactor = application.provideTrackSearchInteractor()
+                val repository = application.getTracksRepository()
 
-                TrackViewModel(interactor)
+                TrackViewModel(repository)
             }
         }
     }
