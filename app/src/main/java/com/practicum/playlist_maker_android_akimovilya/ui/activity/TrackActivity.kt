@@ -20,7 +20,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.practicum.playlist_maker_android_akimovilya.domain.model.Track
 import com.practicum.playlist_maker_android_akimovilya.ui.search.DetailsScreen
 import com.practicum.playlist_maker_android_akimovilya.ui.view_model.TrackViewModel
 
@@ -46,7 +45,7 @@ fun TrackScreen(viewModel: TrackViewModel) {
     val screenState by viewModel.screenState.collectAsState()
 
     when (screenState) {
-        is TrackViewModel.TrackScreenState.Initial -> {
+        TrackViewModel.TrackScreenState.Initial -> {
             LoadingContent(
                 viewModel = viewModel,
                 text = "Нажмите кнопку для загрузки",
@@ -54,7 +53,7 @@ fun TrackScreen(viewModel: TrackViewModel) {
             )
         }
 
-        is TrackViewModel.TrackScreenState.Loading -> {
+        TrackViewModel.TrackScreenState.Loading -> {
             LoadingContent(
                 viewModel = viewModel,
                 text = "Загрузка...",
