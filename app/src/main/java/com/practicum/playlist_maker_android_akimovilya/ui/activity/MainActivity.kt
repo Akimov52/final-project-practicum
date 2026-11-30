@@ -1,4 +1,4 @@
-package com.practicum.playlist_maker_android_akimovilya.ui
+package com.practicum.playlist_maker_android_akimovilya.ui.activity
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
