@@ -5,6 +5,7 @@ import com.practicum.playlist_maker_android_akimovilya.data.dto.TrackSearchRespo
 import com.practicum.playlist_maker_android_akimovilya.data.dto.TracksSearchRequest
 import com.practicum.playlist_maker_android_akimovilya.domain.api.TracksRepository
 import com.practicum.playlist_maker_android_akimovilya.domain.model.Track
+import kotlinx.coroutines.delay
 import java.util.Locale
 
 class TracksRepositoryImpl(
@@ -34,6 +35,11 @@ class TracksRepositoryImpl(
             }
         }
 
+        return emptyList()
+    }
+
+    override suspend fun loadSomeData(): List<Track> {
+        delay(5000L)
         return emptyList()
     }
 }
