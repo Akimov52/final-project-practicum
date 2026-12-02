@@ -1,14 +1,10 @@
-package com.practicum.playlist_maker_android_akimovilya
+package com.practicum.playlist_maker_android_akimovilya.ui.main
 
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
@@ -27,21 +23,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.compose.rememberNavController
-
-class MainActivity : ComponentActivity() {
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        setContent {
-            MaterialTheme {
-                val navController = rememberNavController()
-                PlaylistHost(navController = navController)
-            }
-        }
-    }
-}
+import com.practicum.playlist_maker_android_akimovilya.R
+import com.practicum.playlist_maker_android_akimovilya.ui.theme.PlaylistArrow
+import com.practicum.playlist_maker_android_akimovilya.ui.theme.PlaylistBlue
+import com.practicum.playlist_maker_android_akimovilya.ui.theme.PlaylistText
 
 @Composable
 fun MainScreen(
@@ -73,12 +58,7 @@ fun MainScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .clip(
-                    RoundedCornerShape(
-                        topStart = 16.dp,
-                        topEnd = 16.dp
-                    )
-                )
+                .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
                 .background(Color.White)
         ) {
             MenuItem(
@@ -109,7 +89,7 @@ fun MainScreen(
 }
 
 @Composable
-fun MenuItem(
+private fun MenuItem(
     title: String,
     icon: ImageVector,
     onClick: () -> Unit
@@ -156,13 +136,11 @@ fun MenuItem(
     heightDp = 800
 )
 @Composable
-fun MainScreenPreview() {
-    MaterialTheme {
-        MainScreen(
-            onSearchClick = {},
-            onPlaylistClick = {},
-            onFavoritesClick = {},
-            onSettingsClick = {}
-        )
-    }
+private fun MainScreenPreview() {
+    MainScreen(
+        onSearchClick = {},
+        onPlaylistClick = {},
+        onFavoritesClick = {},
+        onSettingsClick = {}
+    )
 }

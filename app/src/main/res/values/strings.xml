@@ -12,6 +12,13 @@
     <string name="search_field_hint">Поиск</string>
     <string name="search_icon_description">Поиск</string>
     <string name="clear_search_description">Очистить поисковый запрос</string>
+    <string name="search_tracks_placeholder">Поиск треков</string>
+    <string name="search_icon">Искать треки</string>
+    <string name="clear_search">Очистить поисковый запрос</string>
+    <string name="no_tracks_found">Ничего не найдено</string>
+    <string name="check_connection">Проверьте подключение к интернету</string>
+    <string name="track_icon">Обложка трека</string>
+    <string name="arrow_forward">Перейти к деталям трека</string>
     <string name="back_button_description">Назад</string>
 
     <string name="settings_screen_title">Настройки</string>
