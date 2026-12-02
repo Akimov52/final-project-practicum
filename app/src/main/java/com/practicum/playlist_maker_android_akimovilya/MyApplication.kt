@@ -1,19 +1,22 @@
 package com.practicum.playlist_maker_android_akimovilya
 
 import android.app.Application
-import com.practicum.playlist_maker_android_akimovilya.data.network.RetrofitNetworkClient
-import com.practicum.playlist_maker_android_akimovilya.data.network.TracksRepositoryImpl
-import com.practicum.playlist_maker_android_akimovilya.domain.api.TrackSearchInteractor
-import com.practicum.playlist_maker_android_akimovilya.domain.api.TracksRepository
-import com.practicum.playlist_maker_android_akimovilya.domain.impl.TrackSearchInteractorImpl
+import com.practicum.playlist_maker_android_akimovilya.data.di.repositoryModule
+import com.practicum.playlist_maker_android_akimovilya.ui.di.viewModelModule
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
 
 class MyApplication : Application() {
 
-    fun getTracksRepository(): TracksRepository {
-        return TracksRepositoryImpl(RetrofitNetworkClient())
-    }
+    override fun onCreate() {
+        super.onCreate()
 
-    fun provideTrackSearchInteractor(): TrackSearchInteractor {
-        return TrackSearchInteractorImpl(getTracksRepository())
+        startKoin {
+            androidContext(this@MyApplication)
+            modules(
+                repositoryModule,
+                viewModelModule
+            )
+        }
     }
 }

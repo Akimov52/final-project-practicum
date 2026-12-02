@@ -3,7 +3,6 @@ package com.practicum.playlist_maker_android_akimovilya.ui.activity
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -22,12 +21,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.practicum.playlist_maker_android_akimovilya.ui.search.DetailsScreen
 import com.practicum.playlist_maker_android_akimovilya.ui.view_model.TrackViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class TrackActivity : ComponentActivity() {
 
-    private val viewModel: TrackViewModel by viewModels {
-        TrackViewModel.getViewModelFactory()
-    }
+    private val viewModel: TrackViewModel by viewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
